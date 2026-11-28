@@ -42,11 +42,6 @@ func main() {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "commit": os.Getenv("COMMIT_SHA")})
 	})
 
-	// TEMPORAL: fuerza un error para verlo en Sentry. Se saca después de la prueba.
-	router.GET("/api/falla", func(c *gin.Context) {
-		panic("Falla de prueba para el final")
-	})
-
 	api := router.Group("/api")
 	{
 		api.GET("/gastos", gastosHandler.Listar)
